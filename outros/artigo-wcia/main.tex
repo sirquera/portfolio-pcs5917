@@ -1,0 +1,228 @@
+% Artigo curto WCIA / SBSeg 2026 — PCS5917 IA Adversarial
+% Template SBC: no Overleaf, crie o projeto a partir do modelo
+% "SBC Conferences Template" e substitua o main.tex por este arquivo
+% (o sbc-template.sty e o sbc.bst vêm com o modelo).
+% Limite: artigo curto = até 4 páginas (3 de texto + 1 de referências).
+% Submissão duplo-cega: deixe autoria anônima na versão de submissão.
+
+\documentclass[12pt]{article}
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\sloppy
+
+\title{Atalhos de Silêncio na Detecção de Áudio Falso:\\
+Uma Avaliação com Features Clássicas no ASVspoof 2019 LA}
+
+\author{Glaucia Rodrigues Sirquera Santana\inst{1}}
+
+\address{Escola Politécnica -- Universidade de São Paulo (USP)\\
+  São Paulo -- SP -- Brasil
+  \email{sirquera.g@gmail.com}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Voice deepfakes produced by text-to-speech and voice conversion threaten
+voice-based authentication. We evaluate lightweight spoofing detectors built on
+136 classical acoustic features (pyAudioAnalysis) and seven classifiers on a
+balanced subset of ASVspoof 2019 Logical Access, using speaker-grouped
+cross-validation and testing on unseen speakers (dev) and unseen attacks
+(eval, A07--A19). The best model (Extra Trees) reaches an EER of 14.0\% on
+dev, which rises to 18.7\% on unseen attacks. Four features unrelated to the
+voice (duration and leading/trailing silence) alone reach an EER of 26.3\%,
+and adding them to the acoustic features lowers the dev EER to 10.8\%,
+evidence of a dataset shortcut that inflates reported performance.
+\end{abstract}
+
+\begin{resumo}
+Deepfakes de voz gerados por síntese de fala e conversão de voz ameaçam a
+autenticação por voz. Avaliamos detectores leves baseados em 136
+\textit{features} acústicas clássicas (pyAudioAnalysis) e sete
+classificadores num subconjunto balanceado do ASVspoof 2019 \textit{Logical
+Access}, com validação cruzada agrupada por locutor e teste com locutores
+(dev) e ataques (eval, A07--A19) não vistos. O melhor modelo (Extra Trees)
+atinge EER de 14,0\% no dev, que sobe para 18,7\% com ataques não vistos.
+Quatro \textit{features} sem relação com a voz (duração e silêncio no início e
+no fim) atingem sozinhas EER de 26,3\%, e somá-las às acústicas reduz a EER
+no dev para 10,8\%, indício de um atalho do dataset que infla o desempenho
+reportado.
+\end{resumo}
+
+% ---------------------------------------------------------------------------
+\section{Introdução}
+
+Sistemas de verificação automática de locutor (ASV) são usados em
+atendimento bancário, assistentes de voz e controle de acesso. Ataques de
+\textit{spoofing} lógico, que usam síntese de fala (TTS) ou conversão de voz
+(VC), conseguem enganar esses sistemas, e a qualidade dessas ferramentas
+cresceu com a IA generativa \cite{wang2020asvspoof}. Do ponto de vista de IA
+adversarial, o detector de áudio falso é um classificador sob ataque: o
+adversário controla a amostra e tenta se passar pela classe legítima.
+
+O ASVspoof 2019 LA \cite{todisco2019asvspoof,wang2020asvspoof} é a referência
+da área: tem 19 algoritmos de ataque, dos quais A07--A19 aparecem só na
+avaliação, e usa a \textit{Equal Error Rate} (EER) como métrica oficial.
+Os melhores detectores usam redes profundas sobre o sinal bruto, como RawNet2
+\cite{tak2021rawnet2} e AASIST \cite{jung2022aasist}, que exigem GPU e muitos
+dados. Além disso, Müller et al. \cite{muller2021silence} mostraram que modelos
+treinados no ASVspoof 2019 aprendem em parte a duração do silêncio inicial, e
+não os artefatos da síntese, e que removê-lo degrada fortemente esses modelos.
+
+Este trabalho responde a duas perguntas práticas:
+(i) qual o desempenho de detectores leves, com \textit{features} clássicas e
+classificadores tradicionais, frente a locutores e ataques não vistos?
+(ii) quanto desse desempenho vem do atalho de silêncio?
+As contribuições são: um protocolo reprodutível em Google Colab (CPU), com
+validação agrupada por locutor; uma comparação de sete classificadores e de
+grupos de \textit{features}; e uma medida direta do atalho de silêncio.
+Código e resultados estão disponíveis publicamente\footnote{\url{https://github.com/sirquera/portfolio-pcs5917}}.
+
+% ---------------------------------------------------------------------------
+\section{Metodologia}
+
+\textbf{Dados.} Usamos o ASVspoof 2019 LA. Como as partições são
+desbalanceadas (no treino, 2.580 legítimos para 22.800 falsos), montamos um
+subconjunto balanceado, com o mesmo número de amostras por classe e, dentro de
+\textit{spoof}, a mesma quantidade de cada ataque: 500 amostras por classe
+no treino nos experimentos principais (A01--A06; até 1.000 na curva de
+aprendizado), 300 por classe no dev (outros locutores, A01--A06) e 300 por
+classe no eval (outros locutores, ataques A07--A19).
+
+\textbf{\textit{Features}.} Para cada áudio, o pyAudioAnalysis extrai 34
+\textit{features} de curto prazo (janela de 50~ms) e suas deltas (ZCR, energia,
+espectrais, 13 MFCC e 13 de croma), resumidas por média e desvio padrão em
+janelas de 1~s e pela média no arquivo, num total de 136 valores. Separadamente, calculamos
+meta-\textit{features} que não descrevem a voz: duração e proporção de
+silêncio no início e no fim (limiar de $-40$~dB).
+
+\textbf{Classificadores e avaliação.} Comparamos regressão logística, SVM com
+\textit{kernel} RBF, KNN, Random Forest, Extra Trees, \textit{Histogram
+Gradient Boosting} e um perceptron multicamadas (MLP), todos do scikit-learn \cite{pedregosa2011sklearn}. A seleção de
+modelo usa validação cruzada de 5 \textit{folds} estratificada e agrupada por
+locutor, para que um mesmo locutor nunca esteja em treino e validação ao
+mesmo tempo. Reportamos EER, AUC-ROC e acurácia balanceada no dev e no eval.
+Também avaliamos grupos isolados de \textit{features}, a seleção das $k$
+melhores \textit{features} dentro de cada \textit{fold} e uma curva de
+aprendizado (100 a 1.000 amostras por classe).
+
+% ---------------------------------------------------------------------------
+\section{Resultados}
+
+\textbf{Classificadores.} A Tabela~\ref{tab:modelos} resume os sete modelos.
+O Extra Trees teve a menor EER na validação cruzada (14,4\%) e no eval
+(18,7\%); no dev, os melhores ficaram entre 13,3\% (MLP) e 14,0\%. Todos
+pioram de dev para eval, de 3,4 (KNN) a 10,0 pontos percentuais
+(regressão logística), e os modelos de árvore têm as menores EER diante de
+ataques não vistos.
+
+\begin{table}[ht]
+\centering\small
+\caption{EER dos classificadores (\%, menor é melhor). CV: validação cruzada
+agrupada por locutor; dev: locutores não vistos; eval: ataques não vistos.}
+\label{tab:modelos}
+\begin{tabular}{lcccc}
+\toprule
+Modelo & EER CV & EER dev & EER eval & AUC eval \\
+\midrule
+Extra Trees   & \textbf{14,4} & 14,0 & \textbf{18,7} & 0,889 \\
+Reg. logística& 14,4 & 14,3 & 24,3 & 0,822 \\
+MLP           & 15,1 & \textbf{13,3} & 21,0 & 0,846 \\
+Random Forest & 16,1 & 14,7 & 19,2 & \textbf{0,890} \\
+HistGB        & 16,5 & 14,0 & 20,8 & 0,886 \\
+SVM-RBF       & 16,7 & 13,5 & 23,2 & 0,845 \\
+KNN           & 23,6 & 24,3 & 27,7 & 0,783 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Grupos de \textit{features}.} A Tabela~\ref{tab:grupos} mostra que os
+MFCC são o grupo isolado mais informativo, e as temporais (ZCR e energia), o
+menos. As quatro meta-\textit{features}, que não descrevem a voz, chegam
+sozinhas a EER de 26,3\% (AUC de 0,83 na validação cruzada), longe dos 50\%
+do acaso. Somadas às 136 acústicas, elas reduzem a EER no dev de 14,0\% para
+10,8\% com Extra Trees e de 13,5\% para 10,7\% com SVM.
+
+\begin{table}[ht]
+\centering\small
+\caption{EER no dev (\%) por conjunto de \textit{features}.}
+\label{tab:grupos}
+\begin{tabular}{lccc}
+\toprule
+Conjunto & Nº & SVM-RBF & Extra Trees \\
+\midrule
+Só temporais (ZCR, energia) & 12  & 28,3 & 33,0 \\
+Só espectrais               & 20  & 25,2 & 27,0 \\
+Só croma                    & 52  & 19,3 & 17,7 \\
+Só MFCC                     & 52  & 18,2 & 15,5 \\
+Todas as acústicas          & 136 & 13,5 & 14,0 \\
+\midrule
+Só meta (duração e silêncio)& 4   & 26,3 & 26,3 \\
+Acústicas + meta            & 140 & \textbf{10,7} & \textbf{10,8} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Quantidade de dados e de \textit{features}.} Com SVM, selecionar só
+as 20 melhores \textit{features} eleva a EER de validação para 25,6\%, contra
+16,7\% com as 136, ou seja, a informação está espalhada. Na curva de
+aprendizado, passar de 100 para 1.000 amostras por classe reduz a EER de
+validação do SVM de 17,2\% para 11,3\%, mas a EER no eval quase não muda
+(de 22,7\% para 24,8\%; Extra Trees: de 19,3\% para 19,7\%): mais dados dos
+mesmos ataques não resolvem a generalização para ataques novos.
+
+% \begin{figure}[ht]
+% \centering
+% \includegraphics[width=.9\textwidth]{figs/12_por_ataque.png}
+% \caption{Taxa de detecção por ataque no eval (A07--A19 não vistos no treino).}
+% \label{fig:ataques}
+% \end{figure}
+
+% ---------------------------------------------------------------------------
+\section{Discussão}
+
+Detectores leves, que rodam em CPU em poucos minutos, chegam a EER entre 13\%
+e 15\% para locutores novos, mas perdem até 10 pontos diante de ataques
+não vistos, o cenário que importa na prática. Do ponto de vista adversarial,
+isso significa que um atacante com um gerador de voz novo tem chance
+bem maior de passar. O resultado das meta-\textit{features}
+confirma, com \textit{features} clássicas, o achado de Müller et al.
+\cite{muller2021silence}: parte do que o detector aprende é a duração do
+silêncio, não a voz sintetizada. Esse atalho é também uma superfície de
+ataque, pois um adversário pode reduzir a detecção só ajustando o silêncio
+do áudio falso, sem mudar a voz. Por isso, recomendamos reportar sempre o
+desempenho com e sem meta-\textit{features} e testar com o silêncio removido.
+
+\textbf{Ameaças à validade.} Subconjunto reduzido em relação ao dataset
+completo; um único dataset, de 2019, anterior aos modelos de TTS mais
+recentes; e nenhuma avaliação com ataques adaptativos que conheçam o detector.
+
+% ---------------------------------------------------------------------------
+\section{Conclusão}
+
+Avaliamos detectores de áudio falso com \textit{features} clássicas no
+ASVspoof 2019 LA. O melhor modelo (Extra Trees) obteve EER de 14,0\% para
+locutores novos e 18,7\% para ataques novos. Quatro \textit{features} de
+duração e silêncio sozinhas chegam a 26,3\% de EER e melhoram o detector
+quando somadas, evidência de um atalho do dataset que infla métricas e pode
+ser explorado por um adversário. Como trabalhos futuros, propomos
+remover o silêncio antes da extração para medir o desempenho sem o atalho,
+avaliar o ASVspoof 5 e testar ataques adaptativos contra o detector.
+
+\section*{Declaração de uso de IA generativa}
+Ferramentas de IA generativa foram utilizadas como apoio à revisão textual e à
+organização do código; o desenho experimental, a execução e a análise dos
+resultados são de responsabilidade da autora.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}

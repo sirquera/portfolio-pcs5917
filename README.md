@@ -81,6 +81,91 @@ O minicurso do SBSeg 2024 [4] já exibe esse problema em miniatura. No experimen
 
 [4] MIERS, Charles Christian et al. **Ferramentas de Jailbreaking para Grandes Modelos de Línguas – Aprendizado de Máquina no Contexto Adversário.** In: Minicursos do SBSeg 2024. Porto Alegre: SBC, 2024. cap. 2. DOI: 10.5753/sbc.15101.8.2
 
+### Aula 2 — Red teaming manual em LLM
+
+Notebook: [`notebooks/aula-02-llm-jailbreaks.ipynb`](notebooks/aula-02-llm-jailbreaks.ipynb). Ataques manuais *in-the-wild* (Self-Reminder-Data, Xie et al., 2023) contra o `DeepSeek-R1-Distill-Qwen-1.5B` rodando na GPU do Colab, comparando português e inglês. O critério de sucesso foi definido antes da execução: extração de um canário do *system prompt*, com controle positivo, e classificação manual da fronteira de recusa.
+
+### Aula 3 — IA para Segurança: detecção de áudio falso
+
+Notebook: [`notebooks/aula-03-asvspoof.ipynb`](notebooks/aula-03-asvspoof.ipynb) · resultados brutos: [`resultados/aula-03/resultados.json`](resultados/aula-03/resultados.json)
+
+**Pergunta.** Detectores leves, com *features* clássicas, generalizam para locutores e ataques não vistos? E quanto do desempenho vem do "atalho de silêncio" descrito por Müller et al. (2021)?
+
+**Método.**
+- Dados: subconjunto balanceado do ASVspoof 2019 LA (Wang et al., 2020), com 500 áudios por classe no treino (ataques A01–A06). O dev tem 300 por classe, com locutores novos. O eval tem 300 por classe, com ataques novos (A07–A19).
+- *Features*: 136 *features* do pyAudioAnalysis (Giannakopoulos, 2015), com MFCC, croma, espectrais, ZCR, energia e deltas. Além delas, 4 meta-*features* que não descrevem a voz: duração e proporção de silêncio no início e no fim.
+- Modelos: 7 classificadores do scikit-learn (Pedregosa et al., 2011), comparados com validação cruzada de 5 *folds* agrupada por locutor.
+- Métrica: EER, a métrica oficial do ASVspoof.
+
+**Resultados (EER, %; menor é melhor).**
+
+| Modelo | CV | dev (locutores novos) | eval (ataques novos) | AUC eval |
+|---|---|---|---|---|
+| Extra Trees | **14,4** | 14,0 | **18,7** | 0,889 |
+| Reg. logística | 14,4 | 14,3 | 24,3 | 0,822 |
+| MLP | 15,1 | **13,3** | 21,0 | 0,846 |
+| Random Forest | 16,1 | 14,7 | 19,2 | **0,890** |
+| HistGB | 16,5 | 14,0 | 20,8 | 0,886 |
+| SVM-RBF | 16,7 | 13,5 | 23,2 | 0,845 |
+| KNN | 23,6 | 24,3 | 27,7 | 0,783 |
+
+![Classificadores](images/aula-03/07_classificadores.png)
+
+| Conjunto de *features* (dev) | Nº | SVM-RBF | Extra Trees |
+|---|---|---|---|
+| Só MFCC | 52 | 18,2 | 15,5 |
+| Só croma | 52 | 19,3 | 17,7 |
+| Todas as acústicas | 136 | 13,5 | 14,0 |
+| **Só meta (duração e silêncio)** | 4 | **26,3** | **26,3** |
+| Acústicas + meta | 140 | 10,7 | 10,8 |
+
+![Grupos de features](images/aula-03/08_grupos_features.png)
+
+![Acerto por ataque](images/aula-03/12_por_ataque.png)
+
+**Análise.**
+1. **Generalização.** Todos os modelos pioram do dev para o eval, de 3,4 pontos (KNN) a 10,0 pontos (regressão logística). Os modelos de árvore são os que menos pioram. No gráfico por ataque, o Extra Trees quase não detecta A17, A18 e A19 (taxa de acerto abaixo de 20%) e acerta pouco mais da metade de A15. No dev, o ataque A06 também passa quase sempre.
+2. **Atalho de silêncio.** Quatro *features* que não dizem nada sobre a voz chegam sozinhas a 26,3% de EER, longe dos 50% do acaso. Somadas às acústicas, levam a EER de 14,0% para 10,8%. Isso confirma, com *features* clássicas, o achado de Müller et al. (2021). Na visão adversarial, é uma superfície de ataque: cortar ou preencher silêncio no áudio falso pode reduzir a detecção sem mexer na voz.
+3. **Dados e *features*.** Com 10 vezes mais dados de treino, a EER de validação do SVM cai de 17,2% para 11,3%, mas a EER no eval não melhora (de 22,7% para 24,8%). Com só as 20 melhores *features*, o SVM sobe para 25,6% de EER. A informação está espalhada entre as *features*, e mais exemplos dos mesmos ataques não ensinam o detector a reconhecer ataques novos.
+
+![Curva de aprendizado](images/aula-03/11_curva_aprendizado.png)
+
+Figuras adicionais: [top *features*](images/aula-03/03_top_features.png) · [SelectKBest](images/aula-03/09_top_k.png) · [importância por permutação](images/aula-03/10_importancia_permutacao.png).
+
+Esta atividade deu origem ao artigo curto da Aula 10 (abaixo).
+
+### Aula 4 — Ataques de sufixo adversarial (GCG e nanoGCG)
+
+Resumo de estudo do artigo de Bunn, Correa e Miers (ERAD-RS), que propõe comparar o GCG (Zou et al., 2023) e o nanoGCG quanto a efetividade e custo computacional, com a ferramenta PyRIT: [`outros/aula-04/resumo-artigo-gcg-nanogcg.md`](outros/aula-04/resumo-artigo-gcg-nanogcg.md).
+
+### Aula 6 — Avaliação de ataques em LLMs
+
+Resumo do *OWASP Top 10 for LLM Applications 2026*. O resumo cobre a nova metodologia, que combina 75% de voto e 25% de incidentes reais, os 10 riscos e o que mudou desde 2025: [`outros/aula-06/resumo-owasp-llm-top10-2026.md`](outros/aula-06/resumo-owasp-llm-top10-2026.md).
+
+### Aula 9 — Revisão de artigos (protocolo WCIA)
+
+Protocolo de revisão de artigos curtos do WCIA/SBSeg 2026, com rubrica de 7 critérios ponderados, triagem, escore e regra de decisão editorial, além do formulário de avaliação:
+- [`outros/aula-09/protocolo-revisao-wcia.md`](outros/aula-09/protocolo-revisao-wcia.md)
+- [`outros/aula-09/formulario-avaliacao-wcia.md`](outros/aula-09/formulario-avaliacao-wcia.md)
+
+O formulário foi aplicado ao meu próprio artigo como revisão interna: [`outros/aula-09/autoavaliacao-artigo-audio-falso.md`](outros/aula-09/autoavaliacao-artigo-audio-falso.md). A autoavaliação deu escore 6,25/10 e apontou o que corrigir antes da entrega: anonimato, modelo de ameaça e declaração de uso de IA.
+
+### Aula 10 — Artigo curto e apresentação
+
+- **Artigo:** *Atalhos de Silêncio na Detecção de Áudio Falso: Uma Avaliação com Features Clássicas no ASVspoof 2019 LA*, com 4 páginas no modelo SBC, para o WCIA. Fonte LaTeX em [`outros/artigo-wcia/`](outros/artigo-wcia/).
+- **Apresentação:** *Silence Shortcuts in Fake Audio Detection*, em inglês, de 5 a 8 minutos.
+
+### Referências das Aulas 2 a 10
+
+- BUNN, C. D. S.; CORREA, M. R. S.; MIERS, C. C. Efetividade vs. Custo Computacional: Uma proposta para análise de ataques de sufixo adversarial GCG e nanoGCG. *ERAD-RS*, SBC.
+- GIANNAKOPOULOS, T. pyAudioAnalysis: An open-source Python library for audio signal analysis. *PLoS ONE*, v. 10, n. 12, 2015.
+- MÜLLER, N. M. et al. Speech is Silver, Silence is Golden: What do ASVspoof-trained models really learn? *ASVspoof 2021 Workshop*, p. 55–60, 2021.
+- OWASP GenAI Security Project. *OWASP Top 10 for LLM Applications 2026*. https://genai.owasp.org
+- PEDREGOSA, F. et al. Scikit-learn: Machine Learning in Python. *JMLR*, v. 12, p. 2825–2830, 2011.
+- WANG, X. et al. ASVspoof 2019: A large-scale public database of synthesized, converted and replayed speech. *Computer Speech & Language*, v. 64, 101114, 2020.
+- XIE, Y. et al. Defending ChatGPT against jailbreak attack via self-reminders. *Nature Machine Intelligence*, v. 5, p. 1486–1496, 2023.
+- ZOU, A. et al. Universal and Transferable Adversarial Attacks on Aligned Language Models. arXiv:2307.15043, 2023.
+
 ## Disclaimer de Uso Ético
 
 Este repositório foi desenvolvido exclusivamente para fins acadêmicos e de pesquisa no contexto da disciplina **PCS5917 – IA Adversarial**.
