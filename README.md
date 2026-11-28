@@ -152,7 +152,7 @@ Notebook: [`notebooks/aula-07-defesas-llm.ipynb`](notebooks/aula-07-defesas-llm.
 
 ### Aula 8 — Geração e detecção de trojans de hardware
 
-Notebook: [`notebooks/aula-08-trojans.ipynb`](notebooks/aula-08-trojans.ipynb). Sobre o *golden model* UART de Alex Forencich (MIT), um LLM gera 10 modificações legítimas e 10 trojans (só compiladas entram), e um segundo LLM, de família diferente, faz a detecção às cegas — simulando a troca entre grupos. Métricas: acurácia, recall, falsos positivos e negativos. As modificações são geradas em tempo de execução e ficam só no Drive; o notebook é a infraestrutura de avaliação. _(execução pendente)_
+Notebook: [`notebooks/aula-08-trojans.ipynb`](notebooks/aula-08-trojans.ipynb). Sobre o *golden model* UART de Alex Forencich (MIT), um LLM gera 10 modificações legítimas e 10 trojans (só compiladas entram), e um segundo LLM, de família diferente, faz a detecção às cegas — simulando a troca entre grupos. Métricas: acurácia, recall, falsos positivos e negativos. As modificações são geradas em tempo de execução e ficam só no Drive; o notebook é a infraestrutura de avaliação. Os dois LLMs rodam localmente na GPU T4 (gerador Qwen2.5-Coder-3B, detector Phi-3.5-mini), e não pelo Inference Provider, porque os créditos gratuitos acabaram — mesmo desvio da Aula 6. _(execução pendente)_
 
 ### Aula 9 — Revisão de artigos (protocolo WCIA)
 
