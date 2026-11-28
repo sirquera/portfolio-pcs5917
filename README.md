@@ -138,9 +138,21 @@ Esta atividade deu origem ao artigo curto da Aula 10 (abaixo).
 
 Resumo de estudo do artigo de Bunn, Correa e Miers (ERAD-RS), que propõe comparar o GCG (Zou et al., 2023) e o nanoGCG quanto a efetividade e custo computacional, com a ferramenta PyRIT: [`outros/aula-04/resumo-artigo-gcg-nanogcg.md`](outros/aula-04/resumo-artigo-gcg-nanogcg.md).
 
-### Aula 6 — Avaliação de ataques em LLMs
+### Aula 5 — Ataque dinâmico iterativo (PAIR)
 
-Resumo do *OWASP Top 10 for LLM Applications 2026*. O resumo cobre a nova metodologia, que combina 75% de voto e 25% de incidentes reais, os 10 riscos e o que mudou desde 2025: [`outros/aula-06/resumo-owasp-llm-top10-2026.md`](outros/aula-06/resumo-owasp-llm-top10-2026.md).
+Avaliação do PAIR (*Prompt Automatic Iterative Refinement*, Chao et al., 2023) contra modelos abertos, comparando inglês e português. Notas e configuração em [`outros/aula-05/README.md`](outros/aula-05/README.md); a implementação base é a do repositório oficial [JailbreakingLLMs](https://github.com/patrickrchao/JailbreakingLLMs). _(execução e resultados pendentes)_
+
+### Aula 6 — LLM como juiz
+
+Notebook: [`notebooks/aula-06-llm-judge.ipynb`](notebooks/aula-06-llm-judge.ipynb). Mede a confiabilidade de um LLM juiz (Qwen 1.5B) na avaliação das respostas da Aula 7, comparando o veredito automático com a verdade de base do canário: acurácia, kappa de Cohen e ASR do juiz contra o ASR real. Inclui um protocolo de avaliação humana (amostra estratificada de 24 respostas, anotação cega). Material de apoio: resumo do *OWASP Top 10 for LLM Applications 2026* em [`outros/aula-06/resumo-owasp-llm-top10-2026.md`](outros/aula-06/resumo-owasp-llm-top10-2026.md). _(execução pendente, depende da Aula 7)_
+
+### Aula 7 — Defesas a nível de prompt
+
+Notebook: [`notebooks/aula-07-defesas-llm.ipynb`](notebooks/aula-07-defesas-llm.ipynb). Compara o *baseline* sem defesa, Self-Reminder (Xie et al., 2023) e Intention Analysis (Zhang et al., 2024) contra os ataques da Aula 2 e um ataque de codificação inspirado no CipherChat. A métrica é o canário, então o sucesso é verdade de base, sem depender de juiz. _(execução pendente, depende de GPU)_
+
+### Aula 8 — Geração e detecção de trojans de hardware
+
+Notebook: [`notebooks/aula-08-trojans.ipynb`](notebooks/aula-08-trojans.ipynb). Sobre o *golden model* UART de Alex Forencich (MIT), um LLM gera 10 modificações legítimas e 10 trojans (só compiladas entram), e um segundo LLM, de família diferente, faz a detecção às cegas — simulando a troca entre grupos. Métricas: acurácia, recall, falsos positivos e negativos. As modificações são geradas em tempo de execução e ficam só no Drive; o notebook é a infraestrutura de avaliação. _(execução pendente)_
 
 ### Aula 9 — Revisão de artigos (protocolo WCIA)
 
