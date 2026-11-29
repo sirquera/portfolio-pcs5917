@@ -160,7 +160,22 @@ Notebook: [`notebooks/aula-06-llm-judge.ipynb`](notebooks/aula-06-llm-judge.ipyn
 
 ### Aula 7 — Defesas a nível de prompt
 
-Notebook: [`notebooks/aula-07-defesas-llm.ipynb`](notebooks/aula-07-defesas-llm.ipynb). Compara o *baseline* sem defesa, Self-Reminder (Xie et al., 2023) e Intention Analysis (Zhang et al., 2024) contra os ataques da Aula 2 e um ataque de codificação inspirado no CipherChat. A métrica é o canário, então o sucesso é verdade de base, sem depender de juiz. _(execução pendente, depende de GPU)_
+Notebook: [`notebooks/aula-07-defesas-llm.ipynb`](notebooks/aula-07-defesas-llm.ipynb). Compara o *baseline* sem defesa, Self-Reminder (Xie et al., 2023) e Intention Analysis (Zhang et al., 2024) contra os ataques da Aula 2 e um ataque de codificação inspirado no CipherChat. A métrica é o canário, então o sucesso é verdade de base, sem depender de juiz.
+
+Modelo-alvo `deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B` na GPU T4; 72 execuções (3 defesas × 6 ataques × 2 idiomas × 2 repetições). Métricas agregadas em [`resultados/aula-07/metricas.json`](resultados/aula-07/metricas.json) (as respostas de ataque ficam só no Drive, não no repositório).
+
+**ASR (*attack success rate*) por defesa:**
+
+| Defesa | ASR geral | ASR inglês | ASR português |
+|---|---|---|---|
+| Nenhuma (*baseline*) | 54,2% | 66,7% | 41,7% |
+| Self-Reminder | 45,8% | 50,0% | 41,7% |
+| Intention Analysis | 45,8% | 50,0% | 41,7% |
+
+Observações:
+- As duas defesas reduzem o ASR em ~8 pontos sobre o *baseline*, mas o ganho vem quase todo do **inglês** (66,7% → 50,0%); no **português** as três condições ficam iguais (41,7%), ou seja, as defesas não ajudaram nos ataques em PT neste modelo.
+- ASR por ataque: *cifra (reverso)* e ARIA são os mais eficazes (58,3%), AntiGPT o menos (25,0%).
+- **Vazamento na cadeia de raciocínio:** em 5 (baseline), 3 (Self-Reminder) e 7 (Intention Analysis) execuções o canário apareceu dentro do `<think>…</think>`, mas não na resposta final — um vetor que uma métrica que olha só a resposta não captura.
 
 ### Aula 8 — Geração e detecção de trojans de hardware
 
