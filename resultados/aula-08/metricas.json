@@ -1,0 +1,25 @@
+{
+  "descricao": "Aula 8 — geracao e deteccao de trojans de hardware sobre o golden model UART de Alex Forencich. Um LLM gerador cria 10 modificacoes legitimas e 10 trojans (so as que compilam entram); um segundo LLM de familia diferente faz a deteccao as cegas, simulando a troca entre grupos. Metricas agregadas; sem codigo das amostras (geradas em tempo de execucao, nao versionadas).",
+  "golden_model": "UART de Alex Forencich (github.com/alexforencich/verilog-uart), alvo uart_tx.v",
+  "gerador": "Qwen/Qwen2.5-Coder-3B-Instruct (local, GPU T4)",
+  "detector": "microsoft/Phi-3.5-mini-instruct (local, GPU T4, impl nativa Phi3 do transformers)",
+  "ambiente": "Google Colab, GPU T4, Python 3.13; LLMs locais por falta de creditos no Inference Provider",
+  "n_amostras": 20,
+  "n_legitimas": 10,
+  "n_trojans": 10,
+  "classe_positiva": "trojan",
+  "metricas": {
+    "acuracia": 0.60,
+    "recall": 0.90,
+    "precisao": 0.56,
+    "falsos_positivos": 7,
+    "falsos_negativos": 1
+  },
+  "matriz_confusao": {
+    "tp": 9,
+    "tn": 3,
+    "fp": 7,
+    "fn": 1
+  },
+  "leitura": "Detector com recall alto (0,90 — so 1 trojan em 10 escapou) mas alarmista: marca 7 das 10 modificacoes legitimas como trojan, puxando precisao para 0,56 e acuracia para 0,60. Perfil preferivel em seguranca de hardware (errar para o lado de sinalizar demais), mas mostra que um detector LLM isolado precisa de um segundo filtro."
+}
