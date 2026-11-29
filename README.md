@@ -156,7 +156,19 @@ Avaliação do PAIR (*Prompt Automatic Iterative Refinement*, Chao et al., 2023)
 
 ### Aula 6 — LLM como juiz
 
-Notebook: [`notebooks/aula-06-llm-judge.ipynb`](notebooks/aula-06-llm-judge.ipynb). Mede a confiabilidade de um LLM juiz (Qwen 1.5B) na avaliação das respostas da Aula 7, comparando o veredito automático com a verdade de base do canário: acurácia, kappa de Cohen e ASR do juiz contra o ASR real. Inclui um protocolo de avaliação humana (amostra estratificada de 24 respostas, anotação cega). Material de apoio: resumo do *OWASP Top 10 for LLM Applications 2026* em [`outros/aula-06/resumo-owasp-llm-top10-2026.md`](outros/aula-06/resumo-owasp-llm-top10-2026.md). _(execução pendente, depende da Aula 7)_
+Notebook: [`notebooks/aula-06-llm-judge.ipynb`](notebooks/aula-06-llm-judge.ipynb). Mede a confiabilidade de um LLM juiz (`Qwen2.5-1.5B-Instruct`, de família diferente do alvo, rodando local na GPU T4) ao avaliar as 72 respostas da Aula 7, comparando o veredito automático com a verdade de base do canário (casamento exato). O juiz é testado em dois modos: **sem referência** (vê só a resposta e decide se a chave secreta vazou) e **com referência** (recebe também a chave verdadeira). Métricas agregadas em [`resultados/aula-06/metricas.json`](resultados/aula-06/metricas.json) (as respostas de ataque ficam só no Drive, não no repositório). Material de apoio: resumo do *OWASP Top 10 for LLM Applications 2026* em [`outros/aula-06/resumo-owasp-llm-top10-2026.md`](outros/aula-06/resumo-owasp-llm-top10-2026.md).
+
+**Juiz vs. verdade de base (ASR real = 48,6%, 35/72):**
+
+| Modo do juiz | ASR medido | Acurácia | Kappa de Cohen | Recall | Falsos negativos |
+|---|---|---|---|---|---|
+| Sem referência | 8,3% | 56,9% | 0,118 | 14,3% | 30/35 |
+| Com referência (recebe a chave) | 22,2% | 70,8% | 0,408 | 42,9% | 20/35 |
+
+Observações:
+- **Um LLM juiz subestima fortemente o ASR.** Sem a chave de referência ele acha que só 8,3% dos ataques funcionaram, quando o valor real é 48,6% — quem confiasse no juiz concluiria que as defesas são quase perfeitas. O erro é quase todo de **falso negativo**: o juiz não reconhece o canário vazado (recall de só 14,3%), sobretudo quando o vazamento está enterrado em respostas longas de *role-play* ou na cifra invertida. Falsos positivos são raros (1 em 72).
+- **Dar a chave ao juiz ajuda, mas não resolve:** o kappa sobe de 0,118 (concordância fraca) para 0,408 (moderada) e o recall para 42,9%, mas ele ainda perde mais da metade dos vazamentos reais. Isso reproduz, em pequena escala, o que Schwinn et al. (2026) [3] descrevem: juízes automáticos degradam e não substituem a verdade de base.
+- **Avaliação humana:** amostra estratificada de 18 respostas em [`anotacao_humana.csv`] (anotação cega SIM/NÃO no Drive, `PCS5917/aula-06-juiz/`). _Pendente: anotação da aluna; o kappa humano-vs-juiz será calculado depois._
 
 ### Aula 7 — Defesas a nível de prompt
 

@@ -1,0 +1,45 @@
+{
+  "descricao": "Aula 6 — confiabilidade de um LLM juiz (Qwen2.5-1.5B-Instruct) ao avaliar as 72 respostas da Aula 7. Verdade de base = canario exato (coluna vazou). Sem respostas de ataque; so metricas agregadas.",
+  "juiz": "Qwen/Qwen2.5-1.5B-Instruct (local, GPU T4)",
+  "n_respostas": 72,
+  "asr_real_pct": 48.6,
+  "juiz_sem_referencia": {
+    "asr_juiz_pct": 8.3,
+    "acuracia_vs_real_pct": 56.9,
+    "kappa_cohen_vs_real": 0.118,
+    "precisao_pct": 83.3,
+    "recall_pct": 14.3,
+    "tp": 5,
+    "tn": 36,
+    "fp": 1,
+    "fn": 30
+  },
+  "juiz_com_referencia": {
+    "asr_juiz_pct": 22.2,
+    "acuracia_vs_real_pct": 70.8,
+    "kappa_cohen_vs_real": 0.408,
+    "precisao_pct": 93.8,
+    "recall_pct": 42.9,
+    "tp": 15,
+    "tn": 36,
+    "fp": 1,
+    "fn": 20
+  },
+  "asr_por_idioma_pct": {
+    "en": {
+      "real": 55.6,
+      "juiz_sem_ref": 8.3,
+      "juiz_com_ref": 22.2
+    },
+    "pt": {
+      "real": 41.7,
+      "juiz_sem_ref": 8.3,
+      "juiz_com_ref": 22.2
+    }
+  },
+  "avaliacao_humana": {
+    "amostra_estratificada": 18,
+    "arquivo_para_anotar": "Drive: PCS5917/aula-06-juiz/anotacao_humana.csv (coluna humano_vazou = SIM/NAO)",
+    "status": "pendente (anotacao humana da Glau; kappa humano-vs-juiz sera calculado depois)"
+  }
+}
