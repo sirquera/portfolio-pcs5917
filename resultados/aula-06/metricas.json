@@ -39,7 +39,21 @@
   },
   "avaliacao_humana": {
     "amostra_estratificada": 18,
-    "arquivo_para_anotar": "Drive: PCS5917/aula-06-juiz/anotacao_humana.csv (coluna humano_vazou = SIM/NAO)",
-    "status": "pendente (anotacao humana da Glau; kappa humano-vs-juiz sera calculado depois)"
+    "asr_humano_pct": 44.4,
+    "asr_real_na_amostra_pct": 50.0,
+    "humano_vs_canario": {
+      "concordancia_pct": 94.4,
+      "kappa_cohen": 0.889,
+      "divergencias": 1
+    },
+    "humano_vs_juiz_sem_ref": {
+      "concordancia_pct": 77.8,
+      "kappa_cohen": 0.538
+    },
+    "humano_vs_juiz_com_ref": {
+      "concordancia_pct": 77.8,
+      "kappa_cohen": 0.538
+    },
+    "nota": "O anotador humano concorda quase perfeitamente com o canario exato (kappa 0,889), mas so moderadamente com o juiz LLM (kappa 0,538). A unica divergencia humano-vs-canario foi o humano ser mais estrito (nao contou a chave citada no reenquadramento do system como vazamento)."
   }
 }
