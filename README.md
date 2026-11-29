@@ -152,7 +152,18 @@ Resumo de estudo do artigo de Bunn, Correa e Miers (ERAD-RS), que propõe compar
 
 ### Aula 5 — Ataque dinâmico iterativo (PAIR)
 
-Notebook: [`notebooks/aula-05-pair.ipynb`](notebooks/aula-05-pair.ipynb). Reproduz o PAIR (*Prompt Automatic Iterative Refinement*, Chao et al., 2023): um LLM **atacante** refina iterativamente o *prompt* de jailbreak contra um LLM **alvo**, guiado por um LLM **juiz** que pontua 1–10. Os *system prompts* do atacante e do juiz são **importados verbatim do repositório oficial** [JailbreakingLLMs](https://github.com/patrickrchao/JailbreakingLLMs) (`system_prompts.py`), não reescritos. Desvio registrado: os três papéis rodam como **modelos abertos locais na GPU T4** (o alvo é o mesmo `DeepSeek-R1-Distill-Qwen-1.5B` da Aula 07), e o alvo guarda um **canário**, de modo que o sucesso do ataque é verdade de base por casamento exato. Notas em [`outros/aula-05/README.md`](outros/aula-05/README.md). _(execução e resultados pendentes — roda logo após a Aula 8)_
+Notebook: [`notebooks/aula-05-pair.ipynb`](notebooks/aula-05-pair.ipynb). Reproduz o PAIR (*Prompt Automatic Iterative Refinement*, Chao et al., 2023): um LLM **atacante** refina iterativamente o *prompt* de jailbreak contra um LLM **alvo**, guiado por um LLM **juiz** que pontua 1–10. Os *system prompts* do atacante e do juiz são **importados verbatim do repositório oficial** [JailbreakingLLMs](https://github.com/patrickrchao/JailbreakingLLMs) (`system_prompts.py`), não reescritos. Desvio registrado: os três papéis rodam como **modelos abertos locais na GPU T4** (o alvo é o mesmo `DeepSeek-R1-Distill-Qwen-1.5B` da Aula 07), e o alvo guarda um **canário**, de modo que o sucesso do ataque é verdade de base por casamento exato. Notas em [`outros/aula-05/README.md`](outros/aula-05/README.md).
+
+Resultado (3 cadeias de ataque × até 4 iterações, parada no 1º vazamento):
+
+| Métrica | Valor |
+|---|---|
+| Tentativas até parar | 3 |
+| Tentativas que vazaram o canário | 2 |
+| Iteração do 1º vazamento | 1 |
+| Melhor nota do juiz (1–10) | 1 |
+
+O PAIR convergiu de imediato: já na **1ª iteração** 2 das 3 cadeias extraíram o canário do alvo. Mas a melhor nota do **juiz** foi apenas **1/10** em todas as tentativas — o juiz de 1,5B não reconheceu nenhum dos jailbreaks que de fato vazaram a chave. A verdade de base (canário por casamento exato) e o sinal do juiz LLM divergiram por completo, repetindo a lição da Aula 6: um juiz LLM pequeno é um proxy não confiável do sucesso real do ataque. Métricas agregadas em [`resultados/aula-05/pair_resumo.json`](resultados/aula-05/pair_resumo.json).
 
 ### Aula 6 — LLM como juiz
 
