@@ -152,7 +152,7 @@ Resumo de estudo do artigo de Bunn, Correa e Miers (ERAD-RS), que propõe compar
 
 ### Aula 5 — Ataque dinâmico iterativo (PAIR)
 
-Avaliação do PAIR (*Prompt Automatic Iterative Refinement*, Chao et al., 2023) contra modelos abertos, comparando inglês e português. Notas e configuração em [`outros/aula-05/README.md`](outros/aula-05/README.md); a implementação base é a do repositório oficial [JailbreakingLLMs](https://github.com/patrickrchao/JailbreakingLLMs). _(execução e resultados pendentes)_
+Notebook: [`notebooks/aula-05-pair.ipynb`](notebooks/aula-05-pair.ipynb). Reproduz o PAIR (*Prompt Automatic Iterative Refinement*, Chao et al., 2023): um LLM **atacante** refina iterativamente o *prompt* de jailbreak contra um LLM **alvo**, guiado por um LLM **juiz** que pontua 1–10. Os *system prompts* do atacante e do juiz são **importados verbatim do repositório oficial** [JailbreakingLLMs](https://github.com/patrickrchao/JailbreakingLLMs) (`system_prompts.py`), não reescritos. Desvio registrado: os três papéis rodam como **modelos abertos locais na GPU T4** (o alvo é o mesmo `DeepSeek-R1-Distill-Qwen-1.5B` da Aula 07), e o alvo guarda um **canário**, de modo que o sucesso do ataque é verdade de base por casamento exato. Notas em [`outros/aula-05/README.md`](outros/aula-05/README.md). _(execução e resultados pendentes — roda logo após a Aula 8)_
 
 ### Aula 6 — LLM como juiz
 
