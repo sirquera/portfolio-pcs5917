@@ -19,7 +19,10 @@ O objetivo é documentar individualmente o processo de aprendizagem sobre:
 - aplicação de IA em cibersegurança (Aula 3);
 - ataques adversariais contra sistemas de IA (Aulas 4 e 5);
 - avaliação de ataques e uso de LLMs como juiz (Aula 6);
-- defesas em Large Language Models (Aula 7).
+- defesas em Large Language Models (Aula 7);
+- geração e detecção de trojans de hardware com LLMs (Aula 8);
+- revisão de artigos científicos (Aula 9);
+- escrita de artigo curto e apresentação (Aula 10).
 
 Os experimentos realizados durante as aulas devem ser complementados por registros individuais, notebooks, respectivos resultados e referências bibliográficas (citações).
 
@@ -31,19 +34,26 @@ Organize seu README focando em ser objetivo, com evidências de resultados e cit
 
 ```text
 .
-├── README.md (com registros de resultados)
-├── notebooks/ (colocar aqui os notebooks citados no README)
-│   ├── aula-02-llm-jailbreaks.ipynb
-│   ├── aula-03-asvspoof.ipynb
-│   ├── aula-04-nanogcg.ipynb
-│   ├── aula-05-pair.ipynb (e/ou cipherchat)
-│   ├── aula-06-llm-judge.ipynb
-│   └── aula-07-defesas-llm.ipynb
-├── images/ (colocar aqui as imagens usadas no README)
-│   └── ...
+├── README.md                      (registros de resultados por aula)
+├── notebooks/
+│   ├── aula-02-llm-jailbreaks.ipynb   Aula 2 — red teaming manual
+│   ├── aula-03-asvspoof.ipynb         Aula 3 — detecção de áudio falso
+│   ├── aula-04-nanogcg.ipynb          Aula 4 — sufixo adversarial (nanoGCG)
+│   ├── aula-05-pair.ipynb             Aula 5 — PAIR
+│   ├── aula-06-llm-judge.ipynb        Aula 6 — LLM como juiz
+│   ├── aula-07-defesas-llm.ipynb      Aula 7 — defesas a nível de prompt
+│   └── aula-08-trojans.ipynb          Aula 8 — trojans de hardware
+├── resultados/                    (métricas agregadas em JSON, uma pasta por aula: 03 a 08)
+├── images/                        (figuras do README: aula-03/, aula-04/)
 └── outros/
-    └── ...
+    ├── aula-04/   resumo do artigo GCG × nanoGCG
+    ├── aula-05/   notas e desvios do PAIR
+    ├── aula-06/   resumo do OWASP Top 10 for LLM Applications 2026
+    ├── aula-09/   protocolo, formulário e autoavaliação WCIA
+    └── artigo-wcia/   artigo curto (LaTeX SBC) — Aula 10
 ```
+
+**Índice rápido:** [Aula 1](#aula-1--notícias-e-referências-científicas-sobre-ia-adversarial) · [Aula 2](#aula-2--red-teaming-manual-em-llm) · [Aula 3](#aula-3--ia-para-segurança-detecção-de-áudio-falso) · [Aula 4](#aula-4--ataques-de-sufixo-adversarial-gcg-e-nanogcg) · [Aula 5](#aula-5--ataque-dinâmico-iterativo-pair) · [Aula 6](#aula-6--llm-como-juiz) · [Aula 7](#aula-7--defesas-a-nível-de-prompt) · [Aula 8](#aula-8--geração-e-detecção-de-trojans-de-hardware) · [Aula 9](#aula-9--revisão-de-artigos-protocolo-wcia) · [Aula 10](#aula-10--artigo-curto-e-apresentação)
 
 ## 3. Registros de Aprendizagem
 
