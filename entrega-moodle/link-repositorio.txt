@@ -1,0 +1,6 @@
+Portfólio Individual - PCS5917 IA Adversarial (2026)
+Glaucia Sirquera
+
+Repositório público: https://github.com/sirquera/portfolio-pcs5917
+Release final (v1.0.1, com os PDFs das tarefas): https://github.com/sirquera/portfolio-pcs5917/releases/tag/v1.0.1
+Release anterior (v1.0-final): https://github.com/sirquera/portfolio-pcs5917/releases/tag/v1.0-final
