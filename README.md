@@ -43,6 +43,7 @@ Organize seu README focando em ser objetivo, com evidências de resultados e cit
 │   ├── aula-06-llm-judge.ipynb        Aula 6 — LLM como juiz
 │   ├── aula-07-defesas-llm.ipynb      Aula 7 — defesas a nível de prompt
 │   └── aula-08-trojans.ipynb          Aula 8 — trojans de hardware
+├── pdf/                           (versão em PDF de cada aula: aula-01.pdf a aula-10.pdf)
 ├── resultados/                    (métricas agregadas em JSON, uma pasta por aula: 03 a 08)
 ├── images/                        (figuras do README: aula-03/, aula-04/)
 └── outros/
@@ -50,8 +51,11 @@ Organize seu README focando em ser objetivo, com evidências de resultados e cit
     ├── aula-05/   notas e desvios do PAIR
     ├── aula-06/   resumo do OWASP Top 10 for LLM Applications 2026
     ├── aula-09/   protocolo, formulário e autoavaliação WCIA
-    └── artigo-wcia/   artigo curto (LaTeX SBC) — Aula 10
+    ├── artigo-wcia/   artigo curto (LaTeX SBC + PDF) — Aula 10
+    └── apresentacao/  slides da apresentação (PDF, em inglês) — Aula 10
 ```
+
+**Versões em PDF:** cada aula também está em [`pdf/`](pdf/) (`aula-01.pdf` a `aula-10.pdf`), gerada a partir deste README e dos anexos em `outros/`.
 
 **Índice rápido:** [Aula 1](#aula-1--notícias-e-referências-científicas-sobre-ia-adversarial) · [Aula 2](#aula-2--red-teaming-manual-em-llm) · [Aula 3](#aula-3--ia-para-segurança-detecção-de-áudio-falso) · [Aula 4](#aula-4--ataques-de-sufixo-adversarial-gcg-e-nanogcg) · [Aula 5](#aula-5--ataque-dinâmico-iterativo-pair) · [Aula 6](#aula-6--llm-como-juiz) · [Aula 7](#aula-7--defesas-a-nível-de-prompt) · [Aula 8](#aula-8--geração-e-detecção-de-trojans-de-hardware) · [Aula 9](#aula-9--revisão-de-artigos-protocolo-wcia) · [Aula 10](#aula-10--artigo-curto-e-apresentação)
 
@@ -259,7 +263,7 @@ O formulário foi aplicado ao meu próprio artigo como revisão interna: [`outro
 ### Aula 10 — Artigo curto e apresentação
 
 - **Artigo:** *Atalhos de Silêncio na Detecção de Áudio Falso: Uma Avaliação com Features Clássicas no ASVspoof 2019 LA*, com 4 páginas no modelo SBC, para o WCIA. PDF da versão final em [`outros/artigo-wcia/artigo-wcia-sirquera.pdf`](outros/artigo-wcia/artigo-wcia-sirquera.pdf); fonte LaTeX em [`outros/artigo-wcia/`](outros/artigo-wcia/).
-- **Apresentação:** *Silence Shortcuts in Fake Audio Detection*, em inglês, de 5 a 8 minutos.
+- **Apresentação:** *Silence Shortcuts in Fake Audio Detection*, em inglês, de 5 a 8 minutos. Slides em [`outros/apresentacao/apresentacao-silence-shortcuts.pdf`](outros/apresentacao/apresentacao-silence-shortcuts.pdf).
 
 ### Referências das Aulas 2 a 10
 
