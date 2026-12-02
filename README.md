@@ -258,7 +258,7 @@ O formulário foi aplicado ao meu próprio artigo como revisão interna: [`outro
 
 ### Aula 10 — Artigo curto e apresentação
 
-- **Artigo:** *Atalhos de Silêncio na Detecção de Áudio Falso: Uma Avaliação com Features Clássicas no ASVspoof 2019 LA*, com 4 páginas no modelo SBC, para o WCIA. Fonte LaTeX em [`outros/artigo-wcia/`](outros/artigo-wcia/).
+- **Artigo:** *Atalhos de Silêncio na Detecção de Áudio Falso: Uma Avaliação com Features Clássicas no ASVspoof 2019 LA*, com 4 páginas no modelo SBC, para o WCIA. PDF da versão final em [`outros/artigo-wcia/artigo-wcia-sirquera.pdf`](outros/artigo-wcia/artigo-wcia-sirquera.pdf); fonte LaTeX em [`outros/artigo-wcia/`](outros/artigo-wcia/).
 - **Apresentação:** *Silence Shortcuts in Fake Audio Detection*, em inglês, de 5 a 8 minutos.
 
 ### Referências das Aulas 2 a 10
